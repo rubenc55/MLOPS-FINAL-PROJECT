@@ -2,6 +2,8 @@
 
 > Racing Cargo should fund cost prediction as an MLOps project: tested, weekly retrained estimates replace generic tables, cutting quote time and winning more customers.
 
+**Business video (9:29):** https://drive.google.com/file/d/1lfj6h3eXY5gJyFEed8AKaO7lBIk144bs/view?usp=drive_link
+
 This repository turns the exploration notebook into a live service with MLOps. One command, `dvc repro`, runs the pipeline on versioned data, trains a `RandomForestRegressor` that predicts `cost_usd`, and registers the model in MLflow only if `mape` on the validation split is at most 0.18. A person moves `prod` to the chosen model, a GitHub Release ships it to https://shipping-cost-api.onrender.com, and an older tag rolls it back. Every setting lives in [`config.yaml`](config.yaml).
 
 ## 1. Business case
@@ -390,7 +392,7 @@ From [`TEAM_BRIEF.md`](TEAM_BRIEF.md). Business Analytics retrains and monitors 
 
 One entry per release tag; the notes of each GitHub Release copy its entry.
 
-### v1.1.2 (2026-11-24)
+### v1.1.2 (2026-12-01)
 - Same code and prod model as v1.1.1 (`shipping_cost_model` version 5)
 - README: link to the business video, rollback practice with two models (section 7), gate result and prod model in the model card, fallback command to move `prod` (section 4)
 
